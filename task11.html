@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html ng-app="upperApp">
+<head>
+    <title>Uppercase Filter</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="upperController">
+    <h2>Student Details (Uppercase)</h2>
+    
+    <table border="1">
+        <tr>
+            <th>Name (Original)</th>
+            <th>Name (Uppercase Filter)</th>
+        </tr>
+        <tr ng-repeat="student in students">
+            <td>{{ student.name }}</td>
+            <td>{{ student.name | uppercase }}</td>
+        </tr>
+    </table>
+
+    <script>
+        var app = angular.module('upperApp', []);
+        app.controller('upperController', function ($scope) {
+            // Default student details
+            $scope.students = [
+                { name: 'arun' },
+                { name: 'bhavana' },
+                { name: 'chandan' }
+            ];
+        });
+    </script>
+</body>
+</html>

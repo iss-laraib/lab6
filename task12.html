@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html ng-app="dateApp">
+<head>
+    <title>Date Filter Example</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+</head>
+<body ng-controller="dateController">
+    <h2>AngularJS Date Filters</h2>
+    
+    <p>Default Date: {{ currentDate }}</p>
+    <p>Medium Date: {{ currentDate | date:'medium' }}</p>
+    <p>Short Date: {{ currentDate | date:'shortDate' }}</p>
+    <p>Full Date: {{ currentDate | date:'fullDate' }}</p>
+    <p>Custom Format (dd/MM/yyyy): {{ currentDate | date:'dd/MM/yyyy' }}</p>
+    <p>Time Only: {{ currentDate | date:'shortTime' }}</p>
+
+    <script>
+        var app = angular.module('dateApp', []);
+        app.controller('dateController', function ($scope) {
+            $scope.currentDate = new Date();
+        });
+    </script>
+</body>
+</html>
